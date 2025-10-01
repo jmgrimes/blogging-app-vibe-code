@@ -1,0 +1,26 @@
+{
+  "name": "blog-app-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspaces",
+    "clean": "npm run clean --workspaces --if-present",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "npm run start:dev --workspace=backend",
+    "start:frontend": "npm run start --workspace=frontend",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "helm:package": "helm package ./helm/blog-app -d ./dist",
+    "helm:install": "helm install blog-app ./helm/blog-app",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
